@@ -1,30 +1,18 @@
 class Solution {
     public boolean canAliceWin(int n) {
-        if(n<10)
-        {
-            return false;
-        }
-
-        int count = 0;
-
-
         
 
-        for(int i=10;i>=1;i--)
+        int remove = 10;
+        int moves =0;
+
+        while(n >= remove && remove >= 1)
         {
-            if(n<i && count%2 != 0 )
-            {
-                return true;
-            }
-            if(n<i && count%2 == 0 )
-            {
-                return false;
-            }
-            n=n-i;
-            count++;
+            n -= remove;
+            remove--;
+            moves++;
         }
 
-        return false;
+        return moves%2 == 1;
         
     }
 }
